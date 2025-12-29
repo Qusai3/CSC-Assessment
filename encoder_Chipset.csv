@@ -1,0 +1,159 @@
+Chipset,Chipset_id
+Apple A11 Bionic (10 nm),0
+Exynos 9810 (10 nm) - EMEA,1
+Apple A12 Bionic (7 nm),2
+Exynos 9820 (8 nm) - EMEA/LATAM,3
+Kirin 980 (7 nm),4
+Exynos 9825 (7 nm) - EMEA/LATAM,5
+Apple A13 Bionic (7 nm+),6
+Qualcomm SM8150 Snapdragon 855+ (7 nm),7
+Qualcomm SM8150 Snapdragon 855 (7 nm),8
+Exynos 9611 (10 nm),9
+Qualcomm SDM730 Snapdragon 730 (8 nm) - Global,10
+Qualcomm SM8250 Snapdragon 865 5G (7 nm+),11
+Exynos 990 (7 nm+) - Global,12
+Qualcomm SM7125 Snapdragon 720G (8 nm),13
+Qualcomm SM6125 Snapdragon 665 (11 nm),14
+Mediatek MT6768 Helio P65 (12 nm),15
+Exynos 980 (8 nm),16
+Qualcomm SDM450 Snapdragon 450 (14 nm),17
+Qualcomm SDM730 Snapdragon 730G (8 nm),18
+Mediatek MT6769Z Helio G85 (12 nm),19
+Mediatek MT6769V/CU Helio G80 (12 nm),20
+Mediatek MT6765G Helio G35 (12 nm),21
+Mediatek MT6762G Helio G25 (12 nm),22
+Qualcomm SM7250 Snapdragon 765G 5G (7 nm),23
+Qualcomm SM4250 Snapdragon 460 (11 nm),24
+Qualcomm SM7150-AC Snapdragon 732G (8 nm),25
+Apple A14 Bionic (5 nm),26
+Mediatek MT6765 Helio P35 (12 nm),27
+Qualcomm SM7225 Snapdragon 750 5G (8 nm),28
+Qualcomm SM6115 Snapdragon 662 (11 nm),29
+Qualcomm SM7225 Snapdragon 750G 5G (8 nm),30
+Qualcomm SM8350 Snapdragon 888 5G (5 nm),31
+Mediatek Dimensity 800U (7 nm),32
+Mediatek Dimensity 720 (7 nm),33
+Mediatek MT6739W (28 nm),34
+Exynos 2100 (5 nm) - International,35
+Qualcomm SDM678 Snapdragon 678 (11 nm),36
+Qualcomm Snapdragon 860 (7 nm),37
+Qualcomm SM7150 Snapdragon 732G (8 nm),38
+Mediatek MT6785V/CD Helio G95 (12 nm),39
+Qualcomm SM8250-AC Snapdragon 870 5G (7 nm),40
+Qualcomm SM4350 Snapdragon 480 5G (8 nm),41
+Qualcomm SM7350-AB Snapdragon 780G (5 nm),42
+Mediatek Dimensity 700 (7 nm),43
+Exynos 850 (8 nm),44
+Mediatek Dimensity 900 (6 nm),45
+Qualcomm SM6350 Snapdragon 690 5G (8 nm),46
+Mediatek MT8768T Helio P22T (12 nm),47
+Qualcomm SM7325 Snapdragon 778G 5G (6 nm),48
+Mediatek Dimensity 1200 (6 nm),49
+Kirin 9000 (5 nm),50
+Mediatek Dimensity 1100 (6 nm),51
+Mediatek MT6769H Helio G88 (12 nm),52
+Apple A15 Bionic (5 nm),53
+Qualcomm SM7325 Snapdragon 778G 4G (6 nm),54
+Google Tensor (5 nm),55
+Mediatek Dimensity 920 (6 nm),56
+Mediatek Dimensity 810 (6 nm),57
+8,58
+Qualcomm SM4350-AC Snapdragon 480+ 5G (8 nm),59
+Qualcomm SM8450 Snapdragon 8 Gen 1 (4 nm),60
+Qualcomm SM8350 Snapdragon 888 5G (5 nm) - Version 1,61
+Qualcomm SM6225 Snapdragon 680 4G (6 nm),62
+Qualcomm SM6375 Snapdragon 695 5G (6 nm),63
+Unisoc T606 (12 nm),64
+Mediatek MT6781 Helio G96 (12 nm),65
+Unisoc Tiger T616 (12 nm),66
+Mediatek MT6765 Helio G37 (12 nm),67
+Exynos 2200 (4 nm) - Europe,68
+Mediatek MT6765V/CB Helio G37 (12 nm),69
+Qualcomm SM8450 Snapdragon 8 Gen 1 (4 nm) - Global,70
+Unisoc Tiger T612 (12 nm),71
+Exynos 1280 (5 nm),72
+Mediatek Dimensity 8100 (5 nm),73
+Unisoc SC9863A (28 nm),74
+Kirin 710A (14 nm),75
+Qualcomm SM7325-AE Snapdragon 778G+ 5G (6 nm),76
+Mediatek Dimensity 1300 (6 nm),77
+Mediatek MT6765V/CB Helio G37 (12 nm) - X6816,78
+JLQ JR510 (11 nm),79
+Qualcomm SM8475 Snapdragon 8+ Gen 1 (4 nm),80
+Mediatek Dimensity 8100 Max (5 nm),81
+Qualcomm SM8350 Snapdragon 888+ 5G (5 nm),82
+Mediatek Helio G99 (6 nm),83
+Apple A16 Bionic (4 nm),84
+MediaTek Dimensity 1050 (6 nm),85
+Mediatek MT6761 Helio A22 (12 nm),86
+Qualcomm SM8475 Snapdragon 8+ Gen 1 4G (4 nm),87
+Mediatek Dimensity 8100 Ultra (5 nm),88
+Google Tensor G2 (5 nm),89
+Mediatek Dimensity 1080 (6 nm),90
+Qualcomm SM8550-AB Snapdragon 8 Gen 2 (4 nm),91
+Mediatek Dimensity 9000+ (4 nm),92
+Mediatek MT6765H Helio G37 (12 nm),93
+Qualcomm SM4375 Snapdragon 4 Gen 1 (6 nm),94
+Exynos 1330 (5 nm) - SM-A146B,95
+Mediatek Dimensity 930 (6 nm),96
+Qualcomm SM8550-AC Snapdragon 8 Gen 2 (4 nm),97
+Unisoc SC9863A1 (22 nm),98
+Qualcomm SM7450-AB Snapdragon 7 Gen 1 (4 nm),99
+Exynos 1380 (5 nm),100
+Mediatek Helio G36 (12 nm),101
+Mediatek MT6769 Helio G80 (12 nm) - Version A,102
+Qualcomm SM6225 Snapdragon 685 (6 nm),103
+Mediatek Dimensity 6020 (7 nm),104
+Qualcomm SM7475-AB Snapdragon 7+ Gen 2 (4 nm),105
+Mediatek Dimensity 8020 (6 nm),106
+Mediatek Dimensity 7050 (6 nm),107
+Qualcomm SM6450 Snapdragon 6 Gen 1 (4 nm),108
+Qualcomm Snapdragon 7 Gen 1 Accelerated Edition (4 nm),109
+Mediatek Dimensity 9000 (4 nm),110
+Qualcomm SM8550-AB Snapdragon 8 Gen 2 (4 nm) - Intl,111
+Qualcomm SM8550-AC Snapdragon 8+ Gen 2 (4 nm),112
+Mediatek Dimensity 6100+ (6 nm),113
+Qualcomm SM4450 Snapdragon 4 Gen 2 (4 nm),114
+Mediatek Dimensity 7020 (6 nm),115
+Mediatek Dimensity 9200 (4 nm),116
+MediaTek Dimensity 7030 (6 nm),117
+Qualcomm SM7435-AB Snapdragon 7s Gen 2 (4 nm),118
+Mediatek Dimensity 7200 Ultra (4 nm),119
+Apple A17 Pro (3 nm),120
+Mediatek Dimensity 9200+ (4 nm),121
+Mediatek Dimensity 8200 Ultra (4 nm),122
+Exynos 2200 (4 nm) - International,123
+Google Tensor G3 (4 nm),124
+Mediatek Helio G85 (12 nm),125
+Qualcomm SM8650-AB Snapdragon 8 Gen 3 (4 nm),126
+Mediatek Dimensity 9300 (4 nm),127
+Mediatek Dimensity 6080 (6 nm),128
+Mediatek Dimensity 8300 Ultra (4 nm),129
+Mediatek Helio G99 Ultra,130
+Qualcomm SM8650-AC Snapdragon 8 Gen 3 (4 nm),131
+Qualcomm SM8650-AC Snapdragon 8 Gen 3 (4 nm) - USA/Canada/China,132
+Qualcomm SM7550-AB Snapdragon 7 Gen 3 (4 nm),133
+Mediatek Dimensity 7200 Pro (4 nm),134
+Exynos 1480 (4 nm),135
+Mediatek Helio G88 (12 nm),136
+Qualcomm Snapdragon 680 4G (6 nm),137
+Kirin 9010 (7 nm),138
+Kirin 9000S1,139
+Qualcomm SM8635 Snapdragon 8s Gen 3 (4 nm),140
+Qualcomm SM7435-AB Snapdragon 7s Gen 2 (4 nm) - International,141
+Unisoc T603 (22 nm),142
+Qualcomm SM7675 Snapdragon 7+ Gen 3 (4 nm),143
+Mediatek Helio G91 Ultra (12 nm),144
+Mediatek Dimensity 7300 Energy (4 nm),145
+Mediatek Dimensity 7300X (4 nm),146
+Qualcomm SM6375 Snapdragon 6s Gen 3 (6 nm),147
+Mediatek Dimensity 7300 (4 nm),148
+Mediatek Dimensity 7350 Pro (4 nm),149
+Google Tensor G4 (4 nm),150
+Mediatek Helio G81 Ultra,151
+Mediatek Dimensity 7025 (6 nm),152
+Apple A18 Pro (3 nm),153
+Apple A18 (3 nm),154
+Unisoc T760 (6 nm),155
+Mediatek Dimensity 9300+ (4 nm),156
+Exynos 2400e (4 nm),157

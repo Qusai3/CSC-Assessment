@@ -1,0 +1,176 @@
+{% extends "phones/base.html" %}
+{% block title %}Results{% endblock %}
+
+{% block content %}
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+  <div class="container mx-auto px-4 py-8">
+
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-white mb-4">Your Top 2 Recommendations</h1>
+      <p class="text-purple-200 mb-6">Based on your preferences, here are the best matches</p>
+
+      <div class="flex gap-4 justify-center">
+        <a href="{% url 'phones:preferences' %}"
+           class="px-6 py-2 bg-white/10 text-purple-200 rounded-lg hover:bg-white/20 transition-all">
+          ← Change Preferences
+        </a>
+
+        <a href="{% url 'phones:chat' %}"
+           class="px-6 py-2 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-lg hover:from-green-700 hover:to-blue-700 transition-all font-semibold">
+          💬 Chat with AI
+        </a>
+      </div>
+    </div>
+
+    <div id="results-grid" class="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto"></div>
+
+    <div class="text-center mt-8">
+      <a href="{% url 'phones:chat' %}"
+         class="px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl hover:from-green-700 hover:to-blue-700 transition-all font-bold text-lg inline-block">
+        💬 Have Questions? Chat with AI
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const grid = document.getElementById("results-grid");
+
+  const LS_RECS = "recommendations";
+  const LS_PREFS = "prefs";
+
+  function escapeHtml(s) {
+    return (s ?? "").toString()
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function guessModelUrl(phone) {
+  const name = (phone?.name || "").toLowerCase();
+
+  if (name.includes("iphone") || name.includes("apple"))
+    return "/static/models/iphone_14_pro.glb";
+
+  if (name.includes("samsung") || name.includes("galaxy"))
+    return "/static/models/samsung_s23_ultra_free.glb";
+
+  if (name.includes("pixel") || name.includes("google"))
+    return "/static/models/google_pixel_phone.glb";
+
+  if (name.includes("huawei"))
+    return "/static/models/huawei_mate40pro.glb";
+
+  if (name.includes("htc"))
+    return "/static/models/htc.glb";
+
+  if (name.includes("oppo"))
+    return "/static/models/oppo_a78_4g.glb";
+
+  if (name.includes("nothing"))
+    return "/static/models/nothing_phone_2.glb";
+
+  // fallback
+  return "/static/models/samsung_s23_ultra_free.glb";
+}
+
+
+
+  function cardTemplate(phone) {
+    const name = escapeHtml(phone.name || "Unknown Phone");
+    const desc = escapeHtml(phone.description || "");
+    const score = phone.matchScore ?? 0;
+
+    const specs = phone.specs || {};
+    const price = specs.price ?? "-";
+    const ram = specs.ram ?? "-";
+    const storage = specs.storage ?? "-";
+    const camera = specs.camera ?? "-";
+    const battery = specs.battery ?? "-";
+    const display = specs.display ?? "-";
+
+    // Use backend model URL if present, else fallback to local static model
+    const model3d = (phone.model_3d_url && phone.model_3d_url.trim())
+      ? phone.model_3d_url
+      : guessModelUrl(phone);
+
+    const pros = Array.isArray(phone.pros) ? phone.pros : [];
+    const cons = Array.isArray(phone.cons) ? phone.cons : [];
+
+    return `
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-6 border border-purple-500/20">
+
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="text-2xl font-bold text-white">${name}</h2>
+          <div class="text-sm px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 whitespace-nowrap">
+            Match: ${score}%
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl overflow-hidden border border-purple-500/20 bg-black/20">
+          <model-viewer
+            src="${model3d}"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1"
+            style="width: 100%; height: 360px; background: transparent;">
+          </model-viewer>
+        </div>
+
+        <p class="text-purple-200 mt-4">${desc}</p>
+
+        <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+          <div class="bg-white/5 rounded-xl p-3 text-purple-100">💲 Price: <span class="text-white">${escapeHtml(price)}</span></div>
+          <div class="bg-white/5 rounded-xl p-3 text-purple-100">📸 Back Cam: <span class="text-white">${escapeHtml(camera)}</span></div>
+          <div class="bg-white/5 rounded-xl p-3 text-purple-100">🔋 Battery: <span class="text-white">${escapeHtml(battery)}</span></div>
+          <div class="bg-white/5 rounded-xl p-3 text-purple-100">📱 Display: <span class="text-white">${escapeHtml(display)}</span></div>
+          <div class="bg-white/5 rounded-xl p-3 text-purple-100">🧠 RAM: <span class="text-white">${escapeHtml(ram)}</span></div>
+          <div class="bg-white/5 rounded-xl p-3 text-purple-100">💾 Storage: <span class="text-white">${escapeHtml(storage)}</span></div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-white font-semibold mb-2">✅ Pros</h3>
+            <ul class="text-purple-200 list-disc ml-5 space-y-1">
+              ${pros.slice(0,3).map(p => `<li>${escapeHtml(p)}</li>`).join("") || "<li>-</li>"}
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-2">⚠️ Cons</h3>
+            <ul class="text-purple-200 list-disc ml-5 space-y-1">
+              ${cons.slice(0,3).map(c => `<li>${escapeHtml(c)}</li>`).join("") || "<li>-</li>"}
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    `;
+  }
+
+  function loadResultsFromStorage() {
+    const recs = JSON.parse(localStorage.getItem(LS_RECS) || "[]");
+
+    if (!recs.length) {
+      grid.innerHTML = `
+        <div class="md:col-span-2 text-center text-purple-200">
+          No recommendations found.<br/>
+          Go back and click “Get Recommendations” again.
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = recs.slice(0,2).map(cardTemplate).join("");
+  }
+
+  loadResultsFromStorage();
+</script>
+
+
+{% endblock %}

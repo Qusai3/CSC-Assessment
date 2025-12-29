@@ -1,0 +1,250 @@
+{% extends "phones/base.html" %}
+{% block title %}Preferences{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 py-8">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <div class="text-center mb-8">
+      <div class="text-purple-400 text-5xl mb-4">📱</div>
+      <h1 class="text-4xl font-bold text-white mb-2">Phone Recommendation System</h1>
+      <p class="text-purple-200">Tell us what you're looking for in your perfect phone</p>
+    </div>
+
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-purple-500/20">
+      <form id="prefs-form" class="space-y-8">
+        <!-- Price Range -->
+        <div>
+          <label class="flex items-center text-white font-semibold mb-3">
+            💲 Price Range: <span class="ml-2" id="price-label">$0 - $1500</span>
+          </label>
+          <div class="flex gap-4">
+            <input id="price-min" type="range" min="0" max="2000" value="0" step="10" class="flex-1" />
+            <input id="price-max" type="range" min="0" max="2000" value="1500" step="10" class="flex-1" />
+          </div>
+        </div>
+
+        <!-- Brand Preference -->
+        <div>
+          <label class="flex items-center text-white font-semibold mb-3">📱 Brand Preference (optional)</label>
+          <div class="flex flex-wrap gap-2" id="brand-wrap">
+            {% for b in brands %}
+              <button type="button"
+                class="brand-btn px-4 py-2 rounded-lg transition-all bg-white/20 text-purple-100 hover:bg-white/30"
+                data-brand="{{ b }}">{{ b }}</button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Camera -->
+        <div>
+          <label class="flex items-center text-white font-semibold mb-3">
+            📷 Minimum Camera Resolution: <span class="ml-2" id="cam-label">12MP</span>
+          </label>
+          <input id="camera" type="range" min="8" max="200" step="5" value="12" class="w-full" />
+        </div>
+
+        <!-- Battery -->
+        <div>
+          <label class="flex items-center text-white font-semibold mb-3">
+            🔋 Minimum Battery: <span class="ml-2" id="bat-label">3000mAh</span>
+          </label>
+          <input id="battery" type="range" min="2000" max="6000" step="100" value="3000" class="w-full" />
+        </div>
+
+        <!-- RAM & Storage -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="flex items-center text-white font-semibold mb-3">💾 RAM</label>
+            <select id="ram" class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-purple-500/30">
+              {% for v in ram_options %}
+                <option value="{{ v }}" class="bg-slate-800">{{ v }}GB</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="flex items-center text-white font-semibold mb-3">💾 Storage</label>
+            <select id="storage" class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-purple-500/30">
+              {% for v in storage_options %}
+                <option value="{{ v }}" class="bg-slate-800">{{ v }}GB</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Chipset -->
+        <div>
+          <label class="flex items-center text-white font-semibold mb-3">🧠 Performance Level</label>
+          <select id="chipset" class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-purple-500/30">
+            {% for v in chipset_options %}
+              <option value="{{ v }}" class="bg-slate-800">{{ v }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Display -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="flex items-center text-white font-semibold mb-3">
+              🖥️ Display Size: <span class="ml-2" id="disp-label">6.1"</span>
+            </label>
+            <input id="display-size" type="range" min="5.0" max="7.0" step="0.1" value="6.1" class="w-full" />
+          </div>
+          <div>
+            <label class="flex items-center text-white font-semibold mb-3">🖥️ Display Type</label>
+            <select id="display-type" class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-purple-500/30">
+              {% for v in display_types %}
+                <option value="{{ v }}" class="bg-slate-800">{{ v }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Weight & Year -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="flex items-center text-white font-semibold mb-3">
+              Maximum Weight: <span class="ml-2" id="w-label">200g</span>
+            </label>
+            <input id="max-weight" type="range" min="100" max="300" step="10" value="200" class="w-full" />
+          </div>
+          <div>
+            <label class="flex items-center text-white font-semibold mb-3">📅 Minimum Release Year</label>
+            <select id="release-year" class="w-full px-4 py-2 rounded-lg bg-white/20 text-white border border-purple-500/30">
+              {% for y in release_years %}
+                <option value="{{ y }}" class="bg-slate-800">{{ y }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-recommend" type="submit"
+          class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-4 px-8 rounded-xl hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">
+          Get Recommendations →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Keep this page self-contained: handle UI + call API + then navigate
+
+  const LS_PREFS = "prefs";
+  const LS_RECS  = "recommendations";
+  const LS_CHAT  = "chat_messages";
+
+  const selectedBrands = new Set();
+
+  // brand buttons toggle
+  document.querySelectorAll(".brand-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const brand = btn.dataset.brand;
+      if (selectedBrands.has(brand)) {
+        selectedBrands.delete(brand);
+        btn.classList.remove("bg-white/40");
+        btn.classList.add("bg-white/20");
+      } else {
+        selectedBrands.add(brand);
+        btn.classList.remove("bg-white/20");
+        btn.classList.add("bg-white/40");
+      }
+    });
+  });
+
+  // labels live update
+  const priceMinEl = document.getElementById("price-min");
+  const priceMaxEl = document.getElementById("price-max");
+  const priceLabel = document.getElementById("price-label");
+  const camEl = document.getElementById("camera");
+  const camLabel = document.getElementById("cam-label");
+  const batEl = document.getElementById("battery");
+  const batLabel = document.getElementById("bat-label");
+  const dispEl = document.getElementById("display-size");
+  const dispLabel = document.getElementById("disp-label");
+  const wEl = document.getElementById("max-weight");
+  const wLabel = document.getElementById("w-label");
+
+  function updateLabels() {
+    const minP = Number(priceMinEl.value);
+    const maxP = Number(priceMaxEl.value);
+    const lo = Math.min(minP, maxP);
+    const hi = Math.max(minP, maxP);
+    priceLabel.textContent = `$${lo} - $${hi}`;
+    camLabel.textContent = `${camEl.value}MP`;
+    batLabel.textContent = `${batEl.value}mAh`;
+    dispLabel.textContent = `${dispEl.value}"`;
+    wLabel.textContent = `${wEl.value}g`;
+  }
+
+  [priceMinEl, priceMaxEl, camEl, batEl, dispEl, wEl].forEach(el => {
+    el.addEventListener("input", updateLabels);
+  });
+  updateLabels();
+
+  // submit -> CALL API FIRST -> SAVE -> REDIRECT
+  document.getElementById("prefs-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const btn = document.getElementById("btn-recommend");
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = "Loading...";
+
+    try {
+      const minP = Number(priceMinEl.value);
+      const maxP = Number(priceMaxEl.value);
+      const lo = Math.min(minP, maxP);
+      const hi = Math.max(minP, maxP);
+
+      const prefs = {
+        priceRange: [lo, hi],
+        brands: Array.from(selectedBrands),
+        cameraResolution: Number(document.getElementById("camera").value),
+        batteryCapacity: Number(document.getElementById("battery").value),
+        ram: Number(document.getElementById("ram").value),
+        storage: Number(document.getElementById("storage").value),
+        chipset: document.getElementById("chipset").value,
+        support5G: true,
+        displaySize: Number(document.getElementById("display-size").value),
+        maxWeight: Number(document.getElementById("max-weight").value),
+        releaseYear: Number(document.getElementById("release-year").value),
+        displayType: document.getElementById("display-type").value
+      };
+
+      const res = await fetch("api/recommend/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(prefs),
+      });
+
+      if (!res.ok) {
+        const t = await res.text();
+        alert(`API error (${res.status}): ${t}`);
+        return;
+      }
+
+      const data = await res.json();
+
+      if (!data.recommendations || data.recommendations.length === 0) {
+        alert("No recommendations returned. Try relaxing filters.");
+        return;
+      }
+
+      // save for results/chat pages
+      localStorage.setItem(LS_PREFS, JSON.stringify(data.preferences || prefs));
+      localStorage.setItem(LS_RECS, JSON.stringify(data.recommendations));
+      localStorage.removeItem(LS_CHAT);
+
+      // redirect after saving
+      window.location.href = "{% url 'phones:results' %}";
+    } catch (err) {
+      console.error("Submit error:", err);
+      alert("Request failed. Open DevTools console for details.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  });
+</script>
+
+{% endblock %}

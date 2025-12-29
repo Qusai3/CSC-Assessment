@@ -1,0 +1,21 @@
+/* Basic 3D phone block similar to your Phone3D() component :contentReference[oaicite:2]{index=2} */
+.phone3d {
+  position: relative;
+  width: 10rem;  /* ~w-40 */
+  height: 14rem; /* ~h-56 */
+  transition: transform .3s ease;
+}
+.phone3d:hover { transform: scale(1.05); }
+
+.phone-shadow {
+  position: absolute; inset: 0;
+  border-radius: 1.5rem;
+  transform: rotate(6deg) scale(.95);
+  opacity: .5;
+}
+
+.phone-main {
+  position: absolute; inset: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
